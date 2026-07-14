@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sonara Pro — studio-grade sound and adaptive noise cancellation, engineered for deep focus."
+    />
+    <title>Sonara Pro — Silence, engineered.</title>
+
+    <!-- Brand typography (from brand kit): Playfair Display (display), Inter (body), Space Mono (technical labels) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ===== Fixed cinematic background layer ===== -->
+    <video
+      id="bgv"
+      class="bg-video"
+      src="/bg.mp4"
+      muted
+      playsinline
+      preload="auto"
+      poster="/img/mobile-poster.jpg"
+      disablepictureinpicture
+    ></video>
+    <div class="bg-tint" aria-hidden="true"></div>
+    <div class="mobile-poster" aria-hidden="true"></div>
+    <div class="motion-glow" id="glow" aria-hidden="true"></div>
+
+    <!-- ===== Scroll progress rail ===== -->
+    <div class="scrollbar" aria-hidden="true"><span id="scrollbar-fill"></span></div>
+
+    <!-- ===== Navigation ===== -->
+    <header class="nav" id="nav">
+      <a href="#home" class="nav__logo" data-scroll>SONARA<span class="nav__logo-dot">.</span></a>
+      <nav class="nav__links">
+        <a href="#impact" data-scroll>Focus</a>
+        <a href="#anc" data-scroll>Sound</a>
+        <a href="#design" data-scroll>Design</a>
+        <a href="#specs" data-scroll>Specs</a>
+      </nav>
+      <a href="#buy" class="nav__cta glass-btn glass-btn--sm" data-scroll>Pre-order</a>
+    </header>
+
+    <!-- ===== Page content (scrolls over the video) ===== -->
+    <main id="page">
+      <!-- 1. HERO -->
+      <section class="section hero" id="home">
+        <div class="hero__inner">
+          <p class="eyebrow" data-reveal>Sonara Pro · Wireless ANC</p>
+          <h1 class="hero__title" data-reveal>
+            Silence,<br /><em>engineered.</em>
+          </h1>
+          <p class="hero__sub" data-reveal>
+            Studio-grade sound and adaptive noise cancellation, tuned for deep focus
+            and the longest creative sessions.
+          </p>
+          <div class="hero__actions" data-reveal>
+            <a href="#buy" class="glass-btn glass-btn--primary" data-scroll>Pre-order — $349</a>
+            <a href="#anc" class="glass-btn glass-btn--ghost" data-scroll>Explore the sound</a>
+          </div>
+          <div class="hero__meta" data-reveal>
+            <span>40h battery</span><i></i><span>Hybrid ANC</span><i></i><span>Hi-Res Audio</span>
+          </div>
+        </div>
+        <div class="hero__scroll" data-reveal>
+          <span>Scroll</span>
+          <span class="hero__scroll-line"></span>
+        </div>
+      </section>
+
+      <!-- 2. IMPACT STATEMENT (pinned word reveal) -->
+      <section class="section impact" id="impact">
+        <div class="impact__pin">
+          <p class="impact__label">The promise</p>
+          <h2 class="impact__head">
+            <span class="word">Silence</span>
+            <span class="word">is</span>
+            <span class="word">the</span>
+            <span class="word">loudest</span>
+            <span class="word">kind</span>
+            <span class="word">of</span>
+            <span class="word accent">focus.</span>
+          </h2>
+          <p class="impact__foot">
+            Every material, driver, and algorithm exists to remove distraction —
+            and leave only what you meant to hear.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. KEY FEATURE 1 — Adaptive Noise Cancellation -->
+      <section class="section feature feature--left" id="anc">
+        <div class="feature__media" data-parallax>
+          <img src="/img/material.png" alt="Close-up of the Sonara Pro ear cup, leather and brushed metal" />
+        </div>
+        <div class="feature__body glass" data-reveal>
+          <p class="feature__index">01 — Quiet</p>
+          <h2 class="feature__title">Adaptive Noise Cancellation</h2>
+          <p class="feature__text">
+            Six microphones read the room 50,000 times a second, cancelling engine
+            drone, café chatter, and keyboard clatter before it ever reaches you —
+            so the only thing left is your work.
+          </p>
+          <ul class="chips">
+            <li class="chip">Hybrid ANC</li>
+            <li class="chip">6 microphones</li>
+            <li class="chip">up to −42 dB</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. KEY FEATURE 2 — Signature Sound -->
+      <section class="section feature feature--right" id="sound">
+        <div class="feature__media" data-parallax>
+          <img src="/img/hero.png" alt="Sonara Pro headphones resting on a dark studio desk" />
+        </div>
+        <div class="feature__body glass" data-reveal>
+          <p class="feature__index">02 — Sound</p>
+          <h2 class="feature__title">Signature Sound</h2>
+          <p class="feature__text">
+            Custom 40&nbsp;mm beryllium-coated drivers deliver deep, textured bass and
+            crystalline highs. A reference-tuned profile keeps mixes honest — whether
+            you're producing, editing, or simply listening.
+          </p>
+          <ul class="chips">
+            <li class="chip">40 mm drivers</li>
+            <li class="chip">Hi-Res Audio</li>
+            <li class="chip">5 Hz – 40 kHz</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. DESIGN & MATERIALS -->
+      <section class="section design" id="design">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Design &amp; materials</p>
+          <h2>Crafted to be worn for hours.</h2>
+          <p class="section-head__sub">
+            268 grams, balanced so evenly you forget it's there. Premium materials that
+            look as considered as they feel.
+          </p>
+        </div>
+        <div class="design__grid">
+          <article class="design__card glass" data-reveal>
+            <h3>Protein leather</h3>
+            <p>Soft, breathable, and durable ear cushions that stay comfortable through the longest sessions.</p>
+          </article>
+          <article class="design__card glass" data-reveal>
+            <h3>Brushed aluminium</h3>
+            <p>Yokes machined from a single billet, finished with the signature anodised teal ring.</p>
+          </article>
+          <article class="design__card glass" data-reveal>
+            <h3>Memory foam</h3>
+            <p>An adaptive headband and cushions that mould to you and hold their shape all day.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. MADE FOR THE AUDIENCE (pinned one-card gallery) -->
+      <section class="section workflow" id="workflow">
+        <div class="workflow__pin">
+          <div class="workflow__head" data-reveal>
+            <p class="eyebrow">Made for the way you work</p>
+            <h2>One pair. Every kind of focus.</h2>
+          </div>
+          <div class="workflow__track" id="workflow-track">
+            <article class="workflow-card glass">
+              <span class="workflow-card__no">Creators</span>
+              <h3>Record, mix, master.</h3>
+              <p>A flat, honest reference profile so what you hear is what your audience gets.</p>
+            </article>
+            <article class="workflow-card glass">
+              <span class="workflow-card__no">Editors</span>
+              <h3>Cut in total quiet.</h3>
+              <p>Hours of fatigue-free comfort and deep silence for frame-perfect edits.</p>
+            </article>
+            <article class="workflow-card glass">
+              <span class="workflow-card__no">Developers</span>
+              <h3>Drop into flow.</h3>
+              <p>Let the open office disappear and stay in the problem for longer.</p>
+            </article>
+            <article class="workflow-card glass">
+              <span class="workflow-card__no">Remote</span>
+              <h3>Sound like you're there.</h3>
+              <p>Beamforming mics isolate your voice for crystal-clear calls anywhere.</p>
+            </article>
+            <article class="workflow-card glass">
+              <span class="workflow-card__no">Students</span>
+              <h3>40 hours of focus.</h3>
+              <p>A full week of study on a single charge — with a 10-minute quick top-up.</p>
+            </article>
+          </div>
+          <div class="workflow__progress"><span id="workflow-progress"></span></div>
+        </div>
+      </section>
+
+      <!-- 7. SPECS / PERFORMANCE -->
+      <section class="section specs" id="specs">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Specs &amp; performance</p>
+          <h2>Reference-grade, on paper too.</h2>
+        </div>
+        <div class="specs__grid" data-reveal>
+          <div class="spec"><span class="spec__label">Drivers</span><span class="spec__value">40 mm</span><span class="spec__note">beryllium-coated</span></div>
+          <div class="spec"><span class="spec__label">Frequency</span><span class="spec__value">5 Hz–40 kHz</span><span class="spec__note">Hi-Res certified</span></div>
+          <div class="spec"><span class="spec__label">ANC depth</span><span class="spec__value">−42 dB</span><span class="spec__note">hybrid adaptive</span></div>
+          <div class="spec"><span class="spec__label">Battery</span><span class="spec__value">40 h</span><span class="spec__note">60 h ANC off</span></div>
+          <div class="spec"><span class="spec__label">Quick charge</span><span class="spec__value">10 min</span><span class="spec__note">= 8 hours</span></div>
+          <div class="spec"><span class="spec__label">Bluetooth</span><span class="spec__value">5.4</span><span class="spec__note">multipoint</span></div>
+          <div class="spec"><span class="spec__label">Codecs</span><span class="spec__value">LDAC</span><span class="spec__note">aptX · AAC · SBC</span></div>
+          <div class="spec"><span class="spec__label">Weight</span><span class="spec__value">268 g</span><span class="spec__note">balanced frame</span></div>
+        </div>
+      </section>
+
+      <!-- 8. PRE-ORDER CTA -->
+      <section class="section buy" id="buy">
+        <div class="buy__panel glass" data-reveal>
+          <div class="buy__left">
+            <p class="eyebrow">Pre-order</p>
+            <h2 class="buy__title">Sonara Pro</h2>
+            <p class="buy__desc">
+              The complete reference kit. Reserve yours now — ships autumn 2026, with
+              free returns within 30 days.
+            </p>
+            <ul class="buy__list">
+              <li>Sonara Pro headphones</li>
+              <li>Hard-shell travel case</li>
+              <li>USB-C &amp; 3.5 mm cables</li>
+              <li>2-year warranty</li>
+            </ul>
+          </div>
+          <div class="buy__right">
+            <p class="buy__amount">$349</p>
+            <p class="buy__amount-note">Pre-order price</p>
+            <a href="#buy" class="glass-btn glass-btn--primary glass-btn--lg" id="preorder">Pre-order now</a>
+            <p class="buy__fineprint">No charge today · fully refundable</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+      <div class="footer__big">SONARA<span class="nav__logo-dot">.</span></div>
+      <p class="footer__tag">Silence, engineered.</p>
+      <nav class="footer__links">
+        <a href="#anc" data-scroll>Sound</a>
+        <a href="#design" data-scroll>Design</a>
+        <a href="#specs" data-scroll>Specs</a>
+        <a href="#buy" data-scroll>Pre-order</a>
+      </nav>
+      <p class="footer__legal">© 2026 Sonara Audio — a fictional brand created for demonstration. No affiliation with any real company.</p>
+    </footer>
+
+    <div class="custom-cursor" id="cursor" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "brand-audio-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sonara Pro — scroll-driven, video-background product microsite",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:portable": "vite build --base=./",
+    "preview": "vite preview",
+    "encode:bg": "node scripts/encode-bg.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.14"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "vite": "^5.4.11"
+  }
+}
