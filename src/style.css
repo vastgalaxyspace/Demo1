@@ -314,14 +314,17 @@ em {
 .impact {
   padding: 0;
 }
+/* Pinned: must be exactly the viewport, never taller, or GSAP pins an oversized
+   element and its lower half becomes unreachable. Every child sizes off svh too. */
 .impact__pin {
-  min-height: 100svh;
+  height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   padding: 0 var(--pad);
+  overflow: hidden;
 }
 .impact__label {
   font-family: var(--font-mono);
@@ -329,12 +332,13 @@ em {
   letter-spacing: 0.3em;
   font-size: 0.72rem;
   color: var(--accent);
-  margin-bottom: 1.8rem;
+  margin-bottom: clamp(0.8rem, 3svh, 1.8rem);
 }
 .impact__head {
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: clamp(2.4rem, 8vw, 6rem);
+  /* min() adds a height ceiling: on landscape phones 8vw alone overflows */
+  font-size: clamp(2rem, min(8vw, 11svh), 6rem);
   line-height: 1.02;
   letter-spacing: -0.015em;
   max-width: 14ch;
@@ -347,10 +351,10 @@ em {
   color: var(--accent);
 }
 .impact__foot {
-  margin-top: 2rem;
+  margin-top: clamp(1rem, 3svh, 2rem);
   max-width: 40rem;
   color: var(--muted);
-  font-size: 1.02rem;
+  font-size: clamp(0.9rem, 2.4svh, 1.02rem);
   opacity: 0;
   transition: opacity 0.8s ease 0.1s;
 }
@@ -462,16 +466,17 @@ em {
 }
 .workflow__pin {
   position: relative;
-  min-height: 100svh;
+  height: 100svh; /* see .impact__pin — pinned elements must fit the viewport */
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: clamp(1rem, 4svh, 3rem);
+  padding-block: clamp(4.5rem, 11svh, 6rem) clamp(1rem, 3svh, 2rem);
   overflow: hidden;
 }
 .workflow__head {
   text-align: center;
   padding: 0 var(--pad);
-  margin-bottom: clamp(2rem, 6vh, 4rem);
 }
 .workflow__head h2 {
   font-family: var(--font-head);
@@ -479,9 +484,13 @@ em {
   font-size: clamp(1.9rem, 4.4vw, 3rem);
   letter-spacing: -0.01em;
 }
+/* Basis keeps the 340px desktop composition; shrink lets it give back space on
+   short viewports instead of pushing the pin past 100svh. Cards are centred on
+   the track, so they stay centred at any track height. */
 .workflow__track {
   position: relative;
-  height: 340px;
+  flex: 0 1 340px;
+  min-height: 0;
 }
 /* Out-specify .glass so absolute positioning wins (skill gotcha #4) */
 .workflow .workflow-card {
@@ -514,7 +523,8 @@ em {
 .workflow__progress {
   width: min(280px, 60vw);
   height: 2px;
-  margin: clamp(2rem, 5vh, 3.5rem) auto 0;
+  flex: none;
+  margin-inline: auto;
   background: rgba(255, 255, 255, 0.08);
   border-radius: 2px;
   overflow: hidden;
@@ -711,6 +721,36 @@ em {
   background: rgba(var(--accent-rgb), 0.12);
 }
 
+/* Hamburger — only ever visible once the nav collapses (<=900px) */
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px; /* 44px minimum touch target */
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+.nav__toggle span {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: var(--text);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+/* Out-specify .glass-btn: it sets display:inline-flex at equal specificity and
+   glass.css is imported after this file, so a bare .nav__menu-cta would lose. */
+.nav .nav__menu-cta {
+  display: none;
+}
+
 /* =========================================================
    RESPONSIVE
    ========================================================= */
@@ -737,7 +777,81 @@ em {
     padding-left: 0;
     padding-top: 2rem;
   }
+
+  /* Collapse the links into a full-screen overlay panel. z-index:-1 keeps the
+     panel inside .nav's stacking context but behind the logo and toggle, so the
+     header row stays tappable while the panel is open. */
+  .nav__toggle {
+    display: flex;
+  }
+  .nav .nav__cta {
+    display: none; /* .nav__menu-cta carries the CTA inside the panel */
+  }
   .nav__links {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.1rem, 4vh, 2rem);
+    font-size: clamp(1.3rem, 5vw, 1.7rem);
+    font-family: var(--font-head);
+    color: var(--text);
+    background: rgba(9, 11, 13, 0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+  }
+  .nav[data-menu="open"] .nav__links {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .nav__links a {
+    padding: 0.3rem 0.6rem; /* larger tap target */
+  }
+  .nav .nav__menu-cta {
+    display: inline-flex;
+    margin-top: 1rem;
+    font-family: var(--font);
+    font-size: 1rem;
+  }
+  .nav[data-menu="open"] .nav__toggle span:nth-child(1) {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+  .nav[data-menu="open"] .nav__toggle span:nth-child(2) {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+
+  .footer__links a {
+    padding: 0.4rem 0.2rem;
+  }
+}
+
+/* Landscape phones and short windows: the pinned sections have no room for
+   supporting copy, so trim to the essentials rather than clip them. */
+@media (max-height: 620px) {
+  .workflow__head .eyebrow {
+    display: none;
+  }
+  .workflow__head h2 {
+    font-size: clamp(1.15rem, 3.4vw, 1.6rem);
+  }
+  .workflow .workflow-card {
+    padding: 1.1rem 1.3rem;
+  }
+  .workflow-card h3 {
+    font-size: 1.15rem;
+    margin: 0.4rem 0 0.35rem;
+  }
+  .workflow-card p {
+    font-size: 0.88rem;
+  }
+  .impact__foot {
     display: none;
   }
 }

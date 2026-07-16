@@ -17,7 +17,15 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger);
 
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const isTouch = window.matchMedia("(hover: none)").matches || window.innerWidth <= 768;
+
+// Must stay in sync with the matching media queries in style.css: the video layer
+// is CSS-hidden below this breakpoint, and the nav collapses below the other.
+const mqTouch = window.matchMedia("(hover: none), (max-width: 768px)");
+const mqMobileNav = window.matchMedia("(max-width: 900px)");
+
+// Live, not a snapshot: resizing across the breakpoint used to leave the video
+// visible but frozen, because scrubbing stayed disabled from the initial value.
+let isTouch = mqTouch.matches;
 
 /* ---------------------------------------------------------
    1. Smooth scroll (Lenis) wired into ScrollTrigger
@@ -47,8 +55,17 @@ let lastProgress = 0;
 const VIDEO_START = 1.0;
 const VIDEO_TAIL = 0.05;
 
+// bg.mp4 is ~35 MB and is never displayed on touch/small screens, so the element
+// ships without a src and only gets one if this viewport will actually show it.
+function ensureVideoSource() {
+  if (!bgVideo || bgVideo.getAttribute("src")) return;
+  const src = bgVideo.dataset.src;
+  if (src) bgVideo.setAttribute("src", src);
+}
+
 function primeVideo() {
-  if (!bgVideo) return;
+  if (!bgVideo || isTouch) return;
+  ensureVideoSource();
   // Muted video may play without a gesture: kick the decode pipeline, then
   // park on the first real (post-fade) frame so the hero is never blank.
   const p = bgVideo.play();
@@ -76,6 +93,20 @@ if (bgVideo) {
     setVideoProgress(0, true);
   }
   primeVideo();
+
+  // Crossing the breakpoint (rotate, resize, external display) has to start or
+  // stop the scrub — and fetch the video the first time it becomes relevant.
+  // Bound to resize as well as the media query: the change event is the precise
+  // signal, but resize is what ScrollTrigger itself trusts, and belt-and-braces
+  // here costs one cheap comparison.
+  const syncViewportMode = () => {
+    if (mqTouch.matches === isTouch) return;
+    isTouch = mqTouch.matches;
+    if (!isTouch) primeVideo();
+    ScrollTrigger.refresh();
+  };
+  mqTouch.addEventListener("change", syncViewportMode);
+  window.addEventListener("resize", syncViewportMode);
 }
 
 function setVideoProgress(progress, force = false) {
@@ -164,11 +195,14 @@ function setupWorkflow() {
 
   function render(p) {
     const pos = p * (N - 1);
+    // Fan-out distance scales with the viewport so neighbouring cards stay
+    // visible rather than sliding off the edge on narrow screens.
+    const spread = Math.min(130, window.innerWidth * 0.3);
     slides.forEach((el, i) => {
       const d = pos - i;
       const ad = Math.abs(d);
       el.style.opacity = String(Math.max(0, 1 - ad / 0.6));
-      el.style.transform = `translate(calc(-50% + ${-d * 130}px), -50%) scale(${
+      el.style.transform = `translate(calc(-50% + ${-d * spread}px), -50%) scale(${
         1 - Math.min(ad, 1) * 0.06
       })`;
       el.style.filter = `blur(${Math.min(ad * 10, 14)}px)`;
@@ -215,8 +249,40 @@ function setupParallax() {
 }
 
 /* ---------------------------------------------------------
-   7. Nav — scrolled state + smooth anchor jumps
+   7. Nav — scrolled state, mobile menu, smooth anchor jumps
    --------------------------------------------------------- */
+
+// Assigned by setupMobileNav. Anchor clicks call this before scrolling, since a
+// scrollTo while Lenis is stopped would silently do nothing.
+let closeMobileMenu = () => {};
+
+function setupMobileNav() {
+  const nav = document.querySelector("#nav");
+  const toggle = document.querySelector("#nav-toggle");
+  if (!nav || !toggle) return;
+
+  const setOpen = (open) => {
+    nav.dataset.menu = open ? "open" : "closed";
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    // The panel is fixed, so the page would scroll underneath it otherwise.
+    if (open) lenis.stop();
+    else lenis.start();
+  };
+
+  setOpen(false);
+  closeMobileMenu = () => {
+    if (nav.dataset.menu === "open") setOpen(false);
+  };
+
+  toggle.addEventListener("click", () => setOpen(nav.dataset.menu !== "open"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMobileMenu();
+  });
+  // Widening past the breakpoint hides the panel; drop the scroll lock with it.
+  mqMobileNav.addEventListener("change", () => setOpen(false));
+}
+
 function setupNav() {
   const nav = document.querySelector("#nav");
   ScrollTrigger.create({
@@ -233,6 +299,7 @@ function setupNav() {
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
+      closeMobileMenu();
       lenis.scrollTo(target, { offset: 0, duration: 1.3 });
     });
   });
@@ -279,6 +346,7 @@ function init() {
   setupImpact();
   setupWorkflow();
   setupParallax();
+  setupMobileNav();
   setupNav();
   setupPointerFx();
 

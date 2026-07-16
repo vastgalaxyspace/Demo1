@@ -19,10 +19,12 @@
   </head>
   <body>
     <!-- ===== Fixed cinematic background layer ===== -->
+    <!-- src is attached by main.js only on non-touch viewports: bg.mp4 is ~35 MB and
+         is never shown on touch/small screens (see .mobile-poster in the media query). -->
     <video
       id="bgv"
       class="bg-video"
-      src="/bg.mp4"
+      data-src="/bg.mp4"
       muted
       playsinline
       preload="auto"
@@ -39,13 +41,26 @@
     <!-- ===== Navigation ===== -->
     <header class="nav" id="nav">
       <a href="#home" class="nav__logo" data-scroll>SONARA<span class="nav__logo-dot">.</span></a>
-      <nav class="nav__links">
+      <nav class="nav__links" id="nav-links">
         <a href="#impact" data-scroll>Focus</a>
         <a href="#anc" data-scroll>Sound</a>
         <a href="#design" data-scroll>Design</a>
         <a href="#specs" data-scroll>Specs</a>
+        <!-- Stands in for .nav__cta, which is hidden once the menu collapses -->
+        <a href="#buy" class="nav__menu-cta glass-btn glass-btn--primary" data-scroll>Pre-order — $349</a>
       </nav>
       <a href="#buy" class="nav__cta glass-btn glass-btn--sm" data-scroll>Pre-order</a>
+      <button
+        class="nav__toggle"
+        id="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-links"
+        aria-label="Open menu"
+      >
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
     </header>
 
     <!-- ===== Page content (scrolls over the video) ===== -->
